@@ -1,0 +1,16 @@
+{
+  "name": "cybear-by-capital-cyber",
+  "version": "1.0.1",
+  "description": "CyBear by Capital Cyber: a Chrome extension that blocks fake Microsoft 365 sign in pages. Based on Check by CyberDrain.",
+  "scripts": {
+    "test": "node --test tests/",
+    "package": "bun scripts/package.ts"
+  },
+  "keywords": [],
+  "author": "Capital Cyber",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

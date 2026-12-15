@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<!-- CyBear by Capital Cyber. Based on Check by CyberDrain (https://github.com/CyberDrain/Check), AGPL 3.0. Modified 2026-10-09 and 2026-12-15. See NOTICE for who changed what. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyBear by Capital Cyber - Settings</title>
+    <link rel="stylesheet" href="../fonts/material-icons.css">
+    <link rel="stylesheet" href="../fonts/barlow.css">
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="options-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="../images/icon48.png" alt="CyBear logo" class="sidebar-logo" id="sidebarLogo">
+                            <div class="sidebar-title">
+                <h2 id="sidebarTitle">CyBear</h2>
+            </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="#general" class="menu-item active" data-section="general">
+                    <span class="menu-icon material-icons">settings</span>
+                    <span class="menu-text">General</span>
+                </a></li>
+                <li><a href="#detection" class="menu-item" data-section="detection">
+                    <span class="menu-icon material-icons">search</span>
+                    <span class="menu-text">Detection Rules</span>
+                </a></li>
+                <li><a href="#logs" class="menu-item" data-section="logs">
+                    <span class="menu-icon material-icons">assignment</span>
+                    <span class="menu-text">Activity Logs</span>
+                </a></li>
+                <li><a href="#about" class="menu-item" data-section="about">
+                    <span class="menu-icon material-icons">info</span>
+                    <span class="menu-text">About</span>
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-mobile-toggle">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu">
+                        <span class="material-icons">menu</span>
+                    </button>
+                    <div class="header-mobile-logo">
+                        <img src="../images/icon48.png" alt="CyBear logo" class="mobile-logo" id="mobileLogo">
+                        <span class="mobile-logo-text" id="mobileLogoText">CyBear</span>
+                    </div>
+                </div>
+                <div class="header-title-section">
+                    <h1 id="pageTitle">General Settings</h1>
+                    <p class="header-subtitle" id="pageSubtitle">Configure basic phishing protection behavior and detection features</p>
+                    <div class="policy-badge" id="policyBadge" style="display: none;">
+                        <span class="material-icons">business</span>
+                        <span class="badge-text">Managed by Policy</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="darkModeToggle" title="Toggle Dark Mode">
+                        <span class="material-icons" id="darkModeIcon">dark_mode</span>
+                    </button>
+                    <button class="btn btn-primary" id="saveSettings">Save Settings</button>
+                </div>
+            </header>
+
+            <!-- Mobile Title Section (visible only on mobile) -->
+            <div class="mobile-title-section">
+                <h1 id="mobileTitleText">General Settings</h1>
+                <p class="header-subtitle" id="mobileSubtitleText">Configure basic phishing protection behavior and detection features</p>
+            </div>
+
+            <!-- General Section -->
+            <section id="general-section" class="settings-section active">
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <h3>Extension Settings</h3>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="enablePageBlocking" class="setting-checkbox">
+                                <span class="checkbox-custom"></span>
+                                Enable Page Blocking
+                            </label>
+                            <p class="setting-description">Block access to detected phishing pages</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="forceMainThreadPhishingProcessing" class="setting-checkbox">
+                                <span class="checkbox-custom"></span>
+                                Force Main Thread Phishing Processing
+                            </label>
+                            <p class="setting-description">For debugging: disables background worker and forces phishing detection to run on the main thread (timing and logs will be more accurate, but performance may be reduced).</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="enableCippReporting" class="setting-checkbox">
+                                <span class="checkbox-custom"></span>
+                                Enable CIPP Reporting
+                            </label>
+                            <p class="setting-description">Send detection events to CIPP server for monitoring</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                CIPP Server URL
+                                <input type="url" id="cippServerUrl" class="setting-input" placeholder="https://your-cipp-server.com">
+                            </label>
+                            <p class="setting-description">URL of your CIPP server for reporting Microsoft 365 logon detections</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                Tenant ID/Domain
+                                <input type="text" id="cippTenantId" class="setting-input" placeholder="contoso.onmicrosoft.com or tenant-guid">
+                            </label>
+                            <p class="setting-description">Tenant identifier to include with CIPP alerts for multi-tenant environments</p>
+                        </div>
+
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Generic Webhook</h3>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="genericWebhookEnabled" class="setting-checkbox">
+                                <span class="checkbox-custom"></span>
+                                Enable Generic Webhook
+                            </label>
+                            <p class="setting-description">Send events to a custom webhook endpoint</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                Webhook URL
+                                <input type="url" id="genericWebhookUrl" class="setting-input" placeholder="https://webhook.example.com/endpoint">
+                            </label>
+                            <p class="setting-description">URL to receive webhook payloads</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label class="setting-label">Event Types to Send</label>
+                            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+                                <label class="setting-label">
+                                    <input type="checkbox" id="webhookEvent_detection_alert" class="setting-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    Detection Alerts
+                                </label>
+                                <label class="setting-label">
+                                    <input type="checkbox" id="webhookEvent_false_positive_report" class="setting-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    False Positive Reports
+                                </label>
+                                <label class="setting-label">
+                                    <input type="checkbox" id="webhookEvent_page_blocked" class="setting-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    Page Blocked
+                                </label>
+                                <label class="setting-label">
+                                    <input type="checkbox" id="webhookEvent_rogue_app_detected" class="setting-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    Rogue App Detected
+                                </label>
+                                <label class="setting-label">
+                                    <input type="checkbox" id="webhookEvent_domain_squatting_detected" class="setting-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    Domain Squatting Detected
+                                </label>
+                                <label class="setting-label">
+                                    <input type="checkbox" id="webhookEvent_threat_detected" class="setting-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    Threat Detected
+                                </label>
+                                <label class="setting-label">
+                                    <input type="checkbox" id="webhookEvent_validation_event" class="setting-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    Validation Events
+                                </label>
+                            </div>
+                            <p class="setting-description">Select which event types to send to the webhook</p>
+                        </div>
+
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>User Interface</h3>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="showNotifications" class="setting-checkbox">
+                                <span class="checkbox-custom"></span>
+                                Show Notifications
+                            </label>
+                            <p class="setting-description">Display security notifications and warnings</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="enableValidPageBadge" class="setting-checkbox">
+                                <span class="checkbox-custom"></span>
+                                Show Valid Page Badge
+                            </label>
+                            <p class="setting-description">Display a verification badge on legitimate Microsoft 365 login pages</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                Valid Page Badge Timeout (seconds)
+                                <input type="number" id="validPageBadgeTimeout" class="setting-input" min="0" max="300" step="1" value="5" required>
+                            </label>
+                            <p class="setting-description">Auto-dismiss timeout for the valid page badge in seconds. Set to 0 for no timeout (badge stays visible until manually dismissed).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Detection Section -->
+            <section id="detection-section" class="settings-section">
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <h3>Detection Configuration</h3>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                Config URL
+                                <input type="url" id="customRulesUrl" class="setting-input" placeholder="https://example.org/detection-rules.json">
+                            </label>
+                            <p class="setting-description">URL to fetch detection configuration from (leave empty for default)</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                Update Interval (hours)
+                                <input type="number" id="updateInterval" class="setting-input" min="1" max="168" value="24">
+                            </label>
+                            <p class="setting-description">How often to update detection rules</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                URL Allowlist (Regex or URL with wildcards)
+                                <textarea id="urlAllowlist" class="setting-textarea" rows="6" placeholder="Enter URLs or regex patterns, one per line:&#10;&#10;Simple URLs with wildcards:&#10;https://google.com/*&#10;https://*.microsoft.com/*&#10;&#10;Advanced regex patterns:&#10;^https://trusted\.example\.com/.*"></textarea>
+            </label>
+                            <p class="setting-description">Add URLs or regex patterns to allowlist from detection. Use simple URLs with * wildcards (e.g., https://google.com/*) or advanced regex patterns. These will be added to the exclusion rules without replacing the entire ruleset. <strong>This allowlist also protects the extracted domains from typosquatting, homoglyphs, and other domain squatting attacks.</strong></p>
+                        </div>
+
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="domainSquattingEnabled" class="setting-checkbox">
+                                <span class="checkbox-custom"></span>
+                                Enable Domain Squatting Detection
+                            </label>
+                            <p class="setting-description">Enable or disable typosquatting, homoglyph, and combosquatting detection. Protected domains continue to come from detection rules and your URL allowlist.</p>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-actions">
+                                <button class="btn btn-secondary" id="refreshDetectionRules">
+                                    <span class="material-icons">refresh</span>
+                                    Update Rules Now
+                                </button>
+                            </div>
+                            <p class="setting-description">Manually update detection rules from the remote source</p>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <div class="config-header">
+                            <h3>Configuration Overview</h3>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="btn btn-secondary small" id="expandCollapseAll">
+                                    <span class="material-icons">unfold_more</span>
+                                    Expand All
+                                </button>
+                                <button class="btn btn-secondary small" id="toggleConfigView">
+                                    <span class="material-icons">code</span>
+                                    Show Raw JSON
+                                </button>
+                            </div>
+                        </div>
+                        <div id="configDisplay" class="config-display">
+                            <div class="config-loading">Loading configuration...</div>
+                            <div id="configSummary" class="config-summary" style="display:none;">
+                                <h4>Phishing Indicators with Code-Driven Logic</h4>
+                                <div id="codeDrivenIndicators"></div>
+                                <h4>Other Key Settings</h4>
+                                <ul id="configKeySettings"></ul>
+                            </div>
+                        </div>
+                        <p class="setting-description">Read-only view of the current detection rules and configuration</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Logs Section -->
+            <section id="logs-section" class="settings-section">
+                <div class="logs-controls">
+                    <div class="logs-filters">
+                        <select id="logFilter" class="setting-select" title="Filter activity log entries by type">
+                            <option value="all">All Events</option>
+                            <option value="security">Security Events</option>
+                            <option value="url_access">URL Access</option>
+                            <option value="threat_detected">Threats Detected</option>
+                            <option value="page_scanned">Page Scans</option>
+                            <option value="debug">Debug Events</option>
+                        </select>
+                        <button class="btn btn-primary" id="refreshLogs">Refresh</button>
+                        <button class="btn btn-secondary" id="clearLogs">Clear Logs</button>
+                        <button class="btn btn-secondary" id="exportLogs">Export Logs</button>
+                    </div>
+                </div>
+
+                <div class="logs-container">
+                    <div class="logs-header">
+                        <div class="log-column-header timestamp">Timestamp</div>
+                        <div class="log-column-header event-type">Event Type</div>
+                        <div class="log-column-header url">URL/Domain</div>
+                        <div class="log-column-header threat-level">Threat Level</div>
+                        <div class="log-column-header action">Action Taken</div>
+                        <div class="log-column-header details">Details</div>
+                        <div class="log-column-header expand"></div>
+                    </div>
+                    <div class="logs-list" id="logsList">
+                        <div class="log-entry">
+                            <div class="log-column timestamp">Loading...</div>
+                            <div class="log-column event-type">system</div>
+                            <div class="log-column url">-</div>
+                            <div class="log-column threat-level">-</div>
+                            <div class="log-column action">-</div>
+                            <div class="log-column details">Loading activity logs...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about-section" class="settings-section">
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <div class="about-split-container">
+                            <div class="about-left-panel">
+                                <h3>About CyBear by Capital Cyber</h3>
+                                <div class="about-info">
+                                    <div class="company-logo">
+                                        <img src="../images/cybear-mascot.png" alt="CyBear, the guard bear" class="company-logo-img cybear-about-img">
+                                    </div>
+                                    <div class="product-description">
+                                        <p><strong>CyBear by Capital Cyber</strong> warns you before you type your Microsoft 365 password into a fake sign in page. CyBear looks at every sign in page you open. If a page copies the Microsoft sign in screen but is not really Microsoft, CyBear blocks it and tells you why.</p>
+                                        <p>Detection runs inside your browser. CyBear does not send your browsing history, your passwords, or anything you type to Capital Cyber or anyone else. It keeps a list of the pages it blocked on this computer only. The only thing it downloads on its own is the list of detection rules, so it keeps up with new scams.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="about-divider"></div>
+
+                            <div class="about-right-panel">
+                                <h3>From Capital Cyber</h3>
+                                <div class="about-info">
+                                    <div class="product-description">
+                                        <p><strong>Capital Cyber</strong> provides managed IT and managed security from Leesburg, Virginia. CyBear is our browser guard for Microsoft 365 sign in pages.</p>
+                                        <p><strong>Need help?</strong> If CyBear blocked a page you trust, or you typed your password into a page you are not sure about, contact Capital Cyber support.</p>
+                                        <p class="attribution-line">CyBear by Capital Cyber is based on Check by CyberDrain (AGPL 3.0). Source code for the original: <a href="https://github.com/CyberDrain/Check" target="_blank" rel="noopener">github.com/CyberDrain/Check</a>. CyBear is also licensed under the GNU Affero General Public License 3.0.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-section-spacer"></div>
+
+                        <div class="links-grid">
+                                    <a href="https://capital-cyber.com/" target="_blank" rel="noopener" class="link-card">
+                                        <div class="link-icon">
+                                            <span class="material-icons">language</span>
+                                        </div>
+                                        <div class="link-content">
+                                            <h4>Capital Cyber</h4>
+                                            <p>Managed IT and managed security</p>
+                                        </div>
+                                        <span class="material-icons link-arrow">open_in_new</span>
+                                    </a>
+                                    <a href="https://capital-cyber.com/support" target="_blank" rel="noopener" class="link-card">
+                                        <div class="link-icon">
+                                            <span class="material-icons">support_agent</span>
+                                        </div>
+                                        <div class="link-content">
+                                            <h4>Support</h4>
+                                            <p>Ask for help or report a wrong block</p>
+                                        </div>
+                                        <span class="material-icons link-arrow">open_in_new</span>
+                                    </a>
+                                    <a href="https://github.com/capitalcybercompliance/ares-da-cybear" target="_blank" rel="noopener" class="link-card">
+                                        <div class="link-icon">
+                                            <span class="material-icons">code</span>
+                                        </div>
+                                        <div class="link-content">
+                                            <h4>Source Code</h4>
+                                            <p>CyBear source, AGPL 3.0</p>
+                                        </div>
+                                        <span class="material-icons link-arrow">open_in_new</span>
+                                    </a>
+
+                                    <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener" class="link-card">
+                                        <div class="link-icon">
+                                            <span class="material-icons">gavel</span>
+                                        </div>
+                                        <div class="link-content">
+                                            <h4>License</h4>
+                                            <p>GNU Affero General Public License 3.0</p>
+                                        </div>
+                                        <span class="material-icons link-arrow">open_in_new</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="version-info-section">
+                            <div class="version-info">
+                                <div class="version-item">
+                                    <span class="version-label">Extension Version:</span>
+                                    <span class="version-value" id="extensionVersion">1.0.1</span>
+                                </div>
+                                <div class="version-item">
+                                    <span class="version-label">Detection Rules Version:</span>
+                                    <span class="version-value" id="rulesVersion">Loading...</span>
+                                </div>
+                                <div class="version-item">
+                                    <span class="version-label">Last Updated:</span>
+                                    <span class="version-value" id="lastUpdated">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="modalOverlay" style="display: none;">
+        <div class="modal">
+            <h3 class="modal-title" id="modalTitle">Confirm Action</h3>
+            <p class="modal-message" id="modalMessage">Are you sure you want to proceed?</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" id="modalConfirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../scripts/browser-polyfill-inline.js"></script>
+    <script src="options.js"></script>
+</body>
+</html>

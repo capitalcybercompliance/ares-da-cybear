@@ -1,0 +1,36 @@
+CyBear by Capital Cyber
+Copyright 2026 Capital Cyber
+
+CyBear by Capital Cyber is a modified version of Check by CyberDrain (AGPL 3.0).
+Original source: https://github.com/CyberDrain/Check
+Copyright CyberDrain and the Check contributors.
+
+This copy was made from Marshal Bailey by Cyber Grants Alliance, version 1.1.2,
+commit fd1c167cb977f730d4ff8c5d5aa5de1866c76234, which is itself a modified
+version of Check.
+Source: https://github.com/capitalcybercompliance/ares-da-bailey-guard
+Copyright 2026 Cyber Grants Alliance.
+
+Changes made by Cyber Grants Alliance, starting 2026-10-09, and kept here:
+removed the identity and identity.email permissions; turned the remote rogue
+OAuth app list off by default; bundled the Material Icons font locally; removed
+white labeling, the Rule Playground and the developer switches; removed the
+upstream enterprise deployment files, store scripts and documentation.
+
+Changes made by Capital Cyber on 2026-12-15:
+new name, bear mascot, icons, colors, Barlow font, wording and links; the About
+page was rewritten; the style tag that was added to every page was removed; the
+version number starts again at 1.0.0. The detection engine was not changed.
+
+Each modified source file carries a notice at the top.
+
+The detection rules file (rules/detection-rules.json) is CyberDrain's
+upstream file, unchanged, and is refreshed at run time from the upstream URL.
+
+Material Icons font: Copyright Google, Apache License 2.0
+(fonts/LICENSE-MaterialIcons.txt).
+Barlow font: Copyright 2017 The Barlow Project Authors, SIL Open Font License
+1.1 (fonts/LICENSE-Barlow.txt).
+
+This program is free software under the GNU Affero General Public License
+version 3. See LICENSE.

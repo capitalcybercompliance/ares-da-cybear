@@ -1,0 +1,114 @@
+{
+  "companyName": "Capital Cyber",
+  "productName": "CyBear by Capital Cyber",
+  "supportUrl": "https://capital-cyber.com/support",
+  "privacyPolicyUrl": "https://capital-cyber.com/cybear-privacy",
+  "aboutUrl": "https://capital-cyber.com/",
+  "version": "1.0.1",
+  "description": "CyBear blocks fake Microsoft 365 sign in pages before you type your password.",
+  "branding": {
+    "primaryColor": "#C70C0C",
+    "primaryHover": "#9A0A0A",
+    "primaryLight": "rgba(199, 12, 12, 0.1)",
+    "primaryDark": "#9A0A0A",
+    "secondaryColor": "#14133B",
+    "secondaryHover": "#4A4A63",
+    "secondaryLight": "rgba(20, 19, 59, 0.1)",
+    "secondaryDark": "#14133B",
+    "accentColor": "#EAF0FA",
+    "successColor": "#15803D",
+    "warningColor": "#B45309",
+    "errorColor": "#DC2626",
+    "textPrimary": "#14133B",
+    "textSecondary": "#4A4A63",
+    "textMuted": "#65647C",
+    "textInverse": "#FFFFFF",
+    "bgPrimary": "#FBFAF7",
+    "bgSecondary": "#F4F2ED",
+    "bgSurface": "#FFFFFF",
+    "border": "#E2DED4",
+    "borderHover": "rgba(199, 12, 12, 0.3)"
+  },
+  "assets": {
+    "logoUrl": "images/icon48.png",
+    "iconUrl": "images/icon32.png",
+    "faviconUrl": "images/icon16.png",
+    "mascotUrl": "images/cybear-mascot.png"
+  },
+  "customization": {
+    "showCompanyBranding": true,
+    "allowUserCustomization": false,
+    "enableWhiteLabeling": false,
+    "customCssEnabled": false,
+    "customIconsEnabled": false
+  },
+  "features": {
+    "welcomeMessage": "Hi, I am CyBear. I watch for fake Microsoft 365 sign in pages so you do not hand your password to a scammer.",
+    "tagline": "A phishing guard from Capital Cyber",
+    "securityBadgeText": "Checked by CyBear",
+    "blockedPageTitle": "CyBear stopped a fake sign in page.",
+    "blockedPageMessage": "This is not a real Microsoft sign in page. Do not enter your password."
+  },
+  "customText": {
+    "extensionDescription": "CyBear by Capital Cyber warns you before you type your Microsoft 365 password into a fake sign in page. Detection runs inside your browser.",
+    "securityFeatures": [
+      "Spots fake Microsoft 365 sign in pages",
+      "Confirms real Microsoft sign in pages",
+      "Blocks pages that try to send your password somewhere else",
+      "Detection runs in your browser"
+    ],
+    "enterpriseFeatures": [
+      "Managed settings through Chrome policy"
+    ]
+  },
+  "socialMedia": {
+    "website": "https://capital-cyber.com/"
+  },
+  "licensing": {
+    "license": "AGPL-3.0",
+    "basedOn": "CyBear by Capital Cyber is based on Check by CyberDrain (AGPL 3.0)",
+    "upstream": "https://github.com/CyberDrain/Check"
+  },
+  "deployment": {
+    "supportedPlatforms": [
+      "Chrome",
+      "Chromium",
+      "Microsoft Edge",
+      "Brave",
+      "Opera"
+    ],
+    "minimumVersion": "88",
+    "manifestVersion": 3,
+    "deploymentMethods": [
+      "Chrome Web Store",
+      "Chrome Enterprise policy",
+      "Manual Installation"
+    ]
+  },
+  "analytics": {
+    "enabled": false,
+    "trackingId": "",
+    "events": [
+      "extension_installed",
+      "threat_blocked",
+      "page_scanned",
+      "settings_changed"
+    ],
+    "anonymizeData": true,
+    "respectDoNotTrack": true
+  },
+  "updates": {
+    "autoUpdateEnabled": true,
+    "updateChannel": "stable",
+    "updateCheckInterval": 86400000
+  },
+  "metadata": {
+    "created": "2026-12-15T00:00:00Z",
+    "modified": "2026-12-15T00:00:00Z",
+    "author": "Capital Cyber",
+    "schema_version": "1.0"
+  },
+  "primaryColor": "#C70C0C",
+  "secondaryColor": "#14133B",
+  "logoUrl": "images/icon48.png"
+}

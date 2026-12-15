@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "CyBear by Capital Cyber",
+  "short_name": "CyBear",
+  "version": "1.0.1",
+  "description": "CyBear blocks fake Microsoft 365 sign in pages before you type your password. From Capital Cyber.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "webRequest",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "scripts/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file:///*/*"
+      ],
+      "js": [
+        "scripts/browser-polyfill-inline.js",
+        "scripts/content.js"
+      ],
+      "css": [
+        "styles/content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "CyBear by Capital Cyber",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "32": "images/icon32.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "images/icon16.png",
+    "32": "images/icon32.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "config/*",
+        "rules/*",
+        "images/*",
+        "blocked.html",
+        "scripts/utils/logger.js",
+        "scripts/blocked.js",
+        "scripts/browser-polyfill.js",
+        "scripts/browser-polyfill-inline.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  },
+  "storage": {
+    "managed_schema": "config/managed_schema.json"
+  },
+  "homepage_url": "https://capital-cyber.com/"
+}
