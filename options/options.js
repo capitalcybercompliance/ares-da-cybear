@@ -1,4 +1,4 @@
-/* CyBear by Capital Cyber. Based on Check by CyberDrain (https://github.com/CyberDrain/Check), AGPL 3.0. Modified 2026-10-09 and 2026-12-15. See NOTICE for who changed what. */
+/* CyBear by Capital Cyber. Based on Check by CyberDrain (https://github.com/CyberDrain/Check), AGPL 3.0. Modified 2026-10-09, 2026-12-15 and 2026-12-19. See NOTICE for who changed what. */
 /**
  * Check - Options Page JavaScript
  * Comprehensive settings management and configuration interface
@@ -1040,7 +1040,7 @@ class CheckOptions {
       about: {
         title: "About CyBear by Capital Cyber",
         subtitle:
-          "Your guard bear against fake Microsoft 365 sign in pages",
+          "The futuristic bear that's here to defend you from fake Microsoft 365 sign in pages",
       },
     };
 

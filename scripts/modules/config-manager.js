@@ -1,4 +1,4 @@
-/* CyBear by Capital Cyber. Based on Check by CyberDrain (https://github.com/CyberDrain/Check), AGPL 3.0. Modified 2026-10-09 and 2026-12-15. See NOTICE for who changed what. */
+/* CyBear by Capital Cyber. Based on Check by CyberDrain (https://github.com/CyberDrain/Check), AGPL 3.0. Modified 2026-10-09, 2026-12-15 and 2026-12-19. See NOTICE for who changed what. */
 /**
  * Configuration Manager for Check
  * Handles enterprise configuration, branding, and settings management
@@ -326,7 +326,7 @@ export class ConfigManager {
       // Company branding
       companyName: "Capital Cyber",
       productName: "CyBear by Capital Cyber",
-      version: "1.0.1",
+      version: "1.0.2",
 
       // Visual branding
       primaryColor: "#C70C0C",

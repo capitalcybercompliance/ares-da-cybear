@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "CyBear by Capital Cyber",
   "short_name": "CyBear",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "CyBear blocks fake Microsoft 365 sign in pages before you type your password. From Capital Cyber.",
   "permissions": [
     "storage",

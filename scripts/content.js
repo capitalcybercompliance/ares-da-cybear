@@ -1,4 +1,4 @@
-/* CyBear by Capital Cyber. Based on Check by CyberDrain (https://github.com/CyberDrain/Check), AGPL 3.0. Modified 2026-10-09 and 2026-12-15. See NOTICE for who changed what. */
+/* CyBear by Capital Cyber. Based on Check by CyberDrain (https://github.com/CyberDrain/Check), AGPL 3.0. Modified 2026-10-09, 2026-12-15 and 2026-12-19. See NOTICE for who changed what. */
 /**
  * Check - Final Rule-Driven Content Script
  * 100% rule-driven architecture - NO hardcoded detections
@@ -6611,7 +6611,7 @@ if (window.checkExtensionLoaded) {
 
         badge.innerHTML = `
         <div style="display: flex; align-items: center; justify-content: center; gap: 16px; position: relative; padding-right: 48px;">
-          <img src="${chrome.runtime.getURL("images/icon48.png")}" alt="" style="width: 36px; height: 36px; border-radius: 50%; background: #fff; padding: 2px;">
+          <img src="${chrome.runtime.getURL("images/icon48.png")}" alt="" style="width: 36px; height: 36px; border-radius: 8px;">
           <div>
             <strong>Real Microsoft sign in page</strong><br>
             <small>CyBear checked it. This is the genuine Microsoft login site.</small>
@@ -6651,7 +6651,7 @@ if (window.checkExtensionLoaded) {
 
         badge.innerHTML = `
         <div style="display: flex; align-items: center; gap: 8px;">
-          <img src="${chrome.runtime.getURL("images/icon32.png")}" alt="" style="width: 22px; height: 22px; border-radius: 50%; background: #fff; padding: 1px;">
+          <img src="${chrome.runtime.getURL("images/icon32.png")}" alt="" style="width: 22px; height: 22px; border-radius: 5px;">
           <span>Real Microsoft sign in page</span>
         </div>
       `;

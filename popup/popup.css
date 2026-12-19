@@ -1,4 +1,4 @@
-/* CyBear by Capital Cyber. Based on Check by CyberDrain (https://github.com/CyberDrain/Check), AGPL 3.0. Modified 2026-10-09 and 2026-12-15. See NOTICE for who changed what. */
+/* CyBear by Capital Cyber. Based on Check by CyberDrain (https://github.com/CyberDrain/Check), AGPL 3.0. Modified 2026-10-09, 2026-12-15 and 2026-12-19. See NOTICE for who changed what. */
 /**
  * Check - Popup Styles
  * Modern, enterprise-grade styling for the extension popup interface
@@ -798,6 +798,11 @@ body {
   font-size: 11px;
   color: var(--theme-text-muted);
   font-weight: 500;
+  text-decoration: underline;
+}
+
+.company-name:hover {
+  color: #C70C0C;
 }
 
 /* Loading overlay */
