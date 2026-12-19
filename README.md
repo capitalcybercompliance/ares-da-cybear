@@ -12,7 +12,7 @@ CyBear is a Chrome extension that blocks fake Microsoft 365 sign in pages before
 
 ## Privacy
 
-Detection runs inside your browser. CyBear does not send your browsing history, passwords, or anything you type to anyone, and it has no analytics.
+Detection runs inside your browser. CyBear does not send your browsing history, passwords, or anything you type to anyone. It does not track how you use it; clicks on links to our website are counted.
 
 The only network request it makes on its own is a download of the public detection rules file:
 `https://raw.githubusercontent.com/CyberDrain/Check/refs/heads/main/rules/detection-rules.json`.
